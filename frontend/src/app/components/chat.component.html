@@ -1,0 +1,57 @@
+<div class="chat-container">
+  <div class="chat-header">
+    <h1>💬 Chat Assistant | Made by Mahipal</h1>
+    <button class="reset-btn" (click)="resetChat()" [disabled]="isLoading()">
+      🔄 Reset
+    </button>
+  </div>
+
+  <div class="error-banner" *ngIf="error()">
+    <span>⚠️ {{ error() }}</span>
+  </div>
+
+  <div class="messages-container" #messagesContainer>
+    <div *ngIf="!hasMessages()" class="empty-state">
+      <p>👋 Hello! I'm your AI chat assistant.</p>
+      <p>Ask me anything or start a conversation.</p>
+    </div>
+
+    <div *ngFor="let msg of messages()" class="message" [ngClass]="msg.role">
+      <div class="message-avatar">
+        {{ msg.role === 'user' ? '👤' : '🤖' }}
+      </div>
+      <div class="message-content">
+        <p>{{ msg.content }}</p>
+      </div>
+    </div>
+
+    <div *ngIf="isLoading()" class="message assistant">
+      <div class="message-avatar">🤖</div>
+      <div class="message-content">
+        <div class="typing-indicator">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="input-area">
+    <textarea
+      class="message-input"
+      [(ngModel)]="inputMessage"
+      (keypress)="onKeyPress($event)"
+      placeholder="Type your message... (Shift+Enter for new line)"
+      [disabled]="isLoading()"
+      rows="3"
+    ></textarea>
+    <button
+      class="send-btn"
+      (click)="sendMessage()"
+      [disabled]="!inputMessage().trim() || isLoading()"
+    >
+      {{ isLoading() ? '⏳ Sending...' : '📤 Send' }}
+    </button>
+  </div>
+</div>
