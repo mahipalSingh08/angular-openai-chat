@@ -14,6 +14,8 @@ if not api_key:
     print("❌ ERROR: OPENAI_API_KEY is not set!")
     print("Please add OPENAI_API_KEY to your .env file")
     sys.exit(1)
+else: 
+    print("✅ OPENAI_API_KEY found in environment variables")
 
 app = FastAPI(title="Simple Chat API")
 
@@ -34,7 +36,7 @@ except Exception as e:
     print("Make sure your API key is valid and you have internet connection")
     sys.exit(1)
 
-# ── In-memory chat history (mirrors your chat.py logic) ─────────────────────
+# ──If you want In-memory chat history (mirrors your chat.py logic from https://github.com/mahipalSingh08/simple-chat-cli) ─────────────────────
 # Key: session_id (string), Value: list of message dicts
 chat_sessions: dict[str, list[dict]] = {}
 

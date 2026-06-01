@@ -55,7 +55,7 @@ OPENAI_API_KEY=your-openai-api-key-here
 
 5. Run the backend server:
 ```bash
-python main.py
+uvicorn main:app --reload
 ```
 
 The server will start on `http://localhost:8000`
@@ -200,7 +200,7 @@ Set environment variables and deploy with a production ASGI server (Gunicorn, et
 ## Troubleshooting
 
 ### "Cannot connect to backend" error
-- Ensure backend is running: `python main.py` in the backend folder
+- Ensure backend is running: `uvicorn main:app --reload` in the backend folder
 - Check CORS settings if backend URL is different
 - Verify API endpoint is accessible at `http://localhost:8000`
 

@@ -14,7 +14,7 @@ python -m venv venv
 source venv/bin/activate  # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 echo "OPENAI_API_KEY=your-key-here" > .env
-python main.py
+uvicorn main:app --reload
 ```
 ✅ Backend runs on `http://localhost:8000`
 
@@ -91,5 +91,10 @@ User (Browser)
 4. 📚 Read `../README.md` for detailed docs
 
 ---
+
+## if getting version mismatch or proxy error then run below command
+```bash
+pip install --upgrade openai httpx
+```
 
 **Troubleshooting?** Check the main README.md file!
