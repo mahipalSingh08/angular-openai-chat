@@ -215,16 +215,6 @@ Set environment variables and deploy with a production ASGI server (Gunicorn, et
 - Backend: Change port in backend startup
 - Frontend: Use `ng serve --port 4300` for different port
 
-## Future Enhancements
-
-- 📱 Mobile app with React Native
-- 💾 Persistent database (PostgreSQL/MongoDB)
-- 🔐 User authentication
-- 💬 Multiple conversation management
-- 🎨 Theme switching
-- 📊 Message analytics
-- 🔊 Voice input/output
-
 ## License
 
 MIT
