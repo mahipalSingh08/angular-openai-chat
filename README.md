@@ -1,5 +1,7 @@
 # Angular Chat Application
 
+<img width="1691" height="917" alt="main" src="https://github.com/user-attachments/assets/8bf20a7a-66c5-45b9-a300-ed796531d563" />
+
 A modern chat application built with **Angular 21** (frontend) and **FastAPI with OpenAI** (backend).
 
 ## Project Structure
